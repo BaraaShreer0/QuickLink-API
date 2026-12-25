@@ -1,0 +1,51 @@
+services:
+  app:
+    build: .
+    image: quicklink-api
+    restart: unless-stopped
+    ports:
+      # PORT changes the port on your computer; inside the container it is 3000.
+      - "${PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      BASE_URL: ${BASE_URL:-http://localhost:3000}
+      # Compose services reach each other by service name, so the host is "db".
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-quicklink}
+      DB_USER: ${DB_USER:-quicklink}
+      DB_PASSWORD: ${DB_PASSWORD:?is missing, copy .env.example to .env first}
+    depends_on:
+      db:
+        # Wait until PostgreSQL accepts connections, not only until it starts.
+        condition: service_healthy
+    healthcheck:
+      # /health answers 503 when the database is unreachable, so wget fails.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-quicklink}
+      POSTGRES_USER: ${DB_USER:-quicklink}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?is missing, copy .env.example to .env first}
+    volumes:
+      # A named volume keeps the data when the container is removed.
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # -h forces TCP: during its first setup PostgreSQL runs a temporary server
+      # that only listens on a local socket and is not ready for the app yet.
+      # $$ is an escaped $, so the variable is read inside the container.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  db-data:
