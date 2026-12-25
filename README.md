@@ -8,6 +8,12 @@ Paste a long link, get a short one, and see how many times it was opened.
 
 ![QuickLink web page with two short links](docs/screenshots/copy-button-after.jpg)
 
+## Production URL
+
+<https://6b2ee2fc07ef7e2e42816b97-cbbd7f.node-eu-10a1.iximiuz.com>
+
+Deployed on 25 December 2026 on a temporary iximiuz Labs VM. The URL works only while that VM is running; the [screenshots](#deployment-screenshots) show the running deployment.
+
 ## Tech Stack
 
 - Node.js 22 (LTS) and Express 5
@@ -55,6 +61,81 @@ If `make` is installed, these commands do the same work:
 | `make stop` | `docker compose down` | Stop, keep the data |
 | `make logs` | `docker compose logs -f` | Follow the logs |
 | `make clean` | `docker compose down -v` | Stop and delete the data |
+
+## Deploy on a VPS
+
+These steps are for a server with Ubuntu. Run them in its terminal, through SSH or the provider's web terminal.
+
+1. Install Git and Docker, if they are missing:
+
+   ```bash
+   sudo apt update
+   sudo apt install -y git curl
+   curl -fsSL https://get.docker.com | sudo sh
+   ```
+
+   Check the installation:
+
+   ```bash
+   git --version
+   docker --version
+   docker compose version
+   ```
+
+   If Docker reports a permission error, run its commands with `sudo`.
+
+2. Clone the repository:
+
+   ```bash
+   git clone https://github.com/BaraaShreer0/QuickLink-API.git
+   cd QuickLink-API
+   ```
+
+3. Create the settings file and generate a database password:
+
+   ```bash
+   cp .env.example .env
+   sed -i "s|^DB_PASSWORD=.*|DB_PASSWORD=$(openssl rand -hex 16)|" .env
+   ```
+
+4. Open `.env` with `nano .env` and set `BASE_URL` to the public address, without a `/` at the end. Otherwise the short links point to `localhost`:
+
+   ```text
+   BASE_URL=http://YOUR_SERVER_IP:3000
+   ```
+
+5. Allow incoming TCP connections on port 3000 in the provider's firewall. On iximiuz Labs, use **Expose Port** instead, and use the URL it gives you as `BASE_URL`.
+
+6. Build and start the containers:
+
+   ```bash
+   docker compose build
+   docker compose up -d --wait
+   ```
+
+7. Verify the deployment:
+
+   ```bash
+   docker compose ps
+   curl http://localhost:3000/health
+   ```
+
+   Both containers should be `healthy`. Then open the public address in a browser.
+
+To deploy a newer version, run `git pull`, then `docker compose up -d --build --wait`.
+
+The challenges of this deployment are described in [docs/notes.md](docs/notes.md).
+
+### Deployment Screenshots
+
+| Step | Screenshot |
+|---|---|
+| Git and Docker versions | [01-git-docker-versions.png](docs/screenshots/01-git-docker-versions.png) |
+| Cloning the repository | [02-git-clone.png](docs/screenshots/02-git-clone.png) |
+| Docker build | [03-docker-build.png](docs/screenshots/03-docker-build.png) |
+| Running containers | [04-running-containers.png](docs/screenshots/04-running-containers.png) |
+| App in the browser | [05-app-in-browser.png](docs/screenshots/05-app-in-browser.png) |
+| Public port | [06-expose-port.png](docs/screenshots/06-expose-port.png) |
 
 ## Stop and Clean Up
 
@@ -168,6 +249,7 @@ GitHub Actions runs them on every push and pull request to `main`. It then build
 ```text
 QuickLink-API/
 ├── .github/workflows/   # CI pipeline
+├── docs/notes.md        # Deployment notes
 ├── docs/screenshots/    # Screenshots
 ├── public/              # Web page (HTML, CSS, JavaScript)
 ├── src/                 # API source code
