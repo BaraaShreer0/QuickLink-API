@@ -37,6 +37,31 @@ function createCell(content, className) {
   return cell;
 }
 
+async function copyLink(button, shortUrl) {
+  try {
+    // Browsers offer the clipboard only on localhost and HTTPS pages.
+    await navigator.clipboard.writeText(shortUrl);
+  } catch {
+    showMessage('Could not copy the link. Select it and copy it manually.', true);
+    return;
+  }
+  showMessage(`Copied ${shortUrl}`);
+  button.textContent = 'Copied';
+  setTimeout(() => {
+    button.textContent = 'Copy';
+  }, 2000);
+}
+
+function createCopyButton(shortUrl) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'secondary copy';
+  button.textContent = 'Copy';
+  button.setAttribute('aria-label', `Copy ${shortUrl}`);
+  button.addEventListener('click', () => copyLink(button, shortUrl));
+  return button;
+}
+
 // User data is added as text nodes and never through innerHTML, so a URL that
 // contains HTML is displayed as plain text instead of being executed (XSS).
 function createRow(link) {
@@ -46,9 +71,13 @@ function createRow(link) {
   anchor.target = '_blank';
   anchor.rel = 'noopener noreferrer';
 
+  const shortLink = document.createElement('div');
+  shortLink.className = 'short-link';
+  shortLink.append(anchor, createCopyButton(link.shortUrl));
+
   const row = document.createElement('tr');
   row.append(
-    createCell(anchor),
+    createCell(shortLink),
     createCell(link.originalUrl, 'original'),
     createCell(String(link.visits), 'number')
   );
