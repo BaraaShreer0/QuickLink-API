@@ -1,0 +1,22 @@
+# Installed inside the image with npm ci
+node_modules
+
+# Secrets are passed at run time and must never enter an image
+.env
+.env.*
+
+# Not needed to run the application
+.git
+.github
+.gitignore
+.dockerignore
+.vscode
+.idea
+Dockerfile
+docker-compose.yml
+Makefile
+README.md
+docs
+tests
+coverage
+*.log
