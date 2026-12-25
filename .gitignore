@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Environment files (secrets must never be committed)
+.env
+.env.*
+!.env.example
+
+# Test coverage
+coverage/
+
+# Logs
+*.log
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,9 @@
+{
+  "name": "quicklink-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Dockerized URL shortener with click statistics, built with Node.js, Express and PostgreSQL.",
+  "engines": {
+    "node": ">=22"
+  }
+}
