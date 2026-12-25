@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickLink</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>QuickLink</h1>
+      <p>Paste a long link, get a short one, and see how often it is opened.</p>
+    </header>
+
+    <form id="link-form" novalidate>
+      <label for="url">Long URL</label>
+      <div class="field">
+        <input id="url" name="url" type="url" placeholder="https://example.com/a/very/long/path"
+               autocomplete="off" aria-describedby="message" required>
+        <button type="submit">Shorten</button>
+      </div>
+      <p id="message" role="status"></p>
+    </form>
+
+    <section aria-labelledby="links-title">
+      <div class="section-head">
+        <h2 id="links-title">Links</h2>
+        <button id="refresh" type="button" class="secondary">Refresh</button>
+      </div>
+      <p id="empty">Loading links…</p>
+      <div class="table-wrap">
+        <table id="links-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Short link</th>
+              <th scope="col">Original URL</th>
+              <th scope="col" class="number">Visits</th>
+            </tr>
+          </thead>
+          <tbody id="links-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

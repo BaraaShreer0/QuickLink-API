@@ -1,0 +1,179 @@
+:root {
+  --ink: #17252a;
+  --muted: #55666c;
+  --line: #d5dedf;
+  --paper: #f3f6f5;
+  --surface: #ffffff;
+  --accent: #0b6e63;
+  --accent-dark: #084f47;
+  --error: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the hidden attribute working on elements that set their own display. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 56px 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+header p {
+  margin: 8px 0 32px;
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.field {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #83959a;
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  padding: 12px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button.secondary {
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--accent);
+}
+
+button.secondary:hover {
+  background: #e1ecea;
+}
+
+:focus-visible {
+  outline: 3px solid #7fc4ba;
+  outline-offset: 2px;
+}
+
+#message {
+  min-height: 1.5em;
+  margin: 8px 0 32px;
+  color: var(--accent-dark);
+  overflow-wrap: anywhere;
+}
+
+#message.error {
+  color: var(--error);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+#empty {
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+td:first-child {
+  white-space: nowrap;
+}
+
+td.original {
+  min-width: 180px;
+  overflow-wrap: anywhere;
+}
+
+.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: var(--accent);
+}
+
+@media (max-width: 520px) {
+  main {
+    padding-top: 32px;
+  }
+
+  .field {
+    flex-direction: column;
+  }
+}

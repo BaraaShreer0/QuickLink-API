@@ -1,8 +1,11 @@
 'use strict';
 
+const path = require('node:path');
 const express = require('express');
 const { isValidCode } = require('./shortCode');
 const { normalizeUrl } = require('./validateUrl');
+
+const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
 // The store is passed in instead of imported, so tests can replace the real
 // database with a simple in-memory version.
@@ -47,6 +50,9 @@ function createApp({ store, baseUrl }) {
   app.use('/api', (req, res) => {
     res.status(404).json({ error: 'Not found' });
   });
+
+  // Serves the web page at / together with its CSS and JavaScript.
+  app.use(express.static(PUBLIC_DIR));
 
   // Must stay after /health and /api because it matches any single segment.
   app.get('/:code', async (req, res) => {
